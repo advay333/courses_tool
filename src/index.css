@@ -1,0 +1,55 @@
+/* Google Fonts MUST come before @import "tailwindcss" — all @imports
+   must precede other CSS rules, and the tailwindcss import expands inline. */
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+/* Custom design tokens for the Degree Planner aesthetic.
+   Tailwind v4 exposes anything declared in @theme as utilities, so
+   --color-ink becomes bg-ink, text-ink, border-ink, etc. */
+@theme {
+  --color-ink: #1a1d29;
+  --color-mute: #6b7280;
+  --color-parchment: #faf8f3;
+  --color-cream: #f3efe4;
+  --color-oxford: #1e3a5f;
+  --color-walnut: #5b3a29;
+  --color-border-warm: #e8e4dc;
+
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', Menlo, monospace;
+}
+
+:root {
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body { margin: 0; }
+#root { min-height: 100vh; }
+
+/* Match the original planner's serif tightening */
+.font-serif { letter-spacing: -0.01em; }
+
+/* Planner-specific helpers (drag visuals, number-input chrome) */
+.tabular { font-variant-numeric: tabular-nums; }
+.drag-ghost { opacity: 0.4; }
+.drag-over {
+  outline: 2px dashed #1e3a5f;
+  outline-offset: -4px;
+  background: rgba(30, 58, 95, 0.04);
+}
+.drag-over-reject {
+  outline: 2px dashed #991b1b;
+  outline-offset: -4px;
+  background: rgba(153, 27, 27, 0.04);
+}
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; }
